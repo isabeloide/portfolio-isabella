@@ -1,0 +1,925 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+
+/* =========================
+   CONFIGURACIÓN GENERAL
+========================= */
+
+:root {
+    --ink: #183b3a;
+    --muted: #607775;
+    --mint: #c9eee5;
+    --mint-light: #eaf8f4;
+    --green: #4b9b8b;
+    --paper: #fbfdfb;
+    --line: #dcebe6;
+    --lilac: #e8e0f5;
+    --yellow: #f8edbd;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.7;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+
+/* =========================
+   NAVEGACIÓN
+========================= */
+
+.site-header {
+    min-height: 82px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    border-bottom: 1px solid var(--line);
+    background: var(--paper);
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -3px;
+}
+
+.logo span {
+    color: var(--green);
+}
+
+.main-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 25px;
+}
+
+.main-nav a {
+    color: var(--muted);
+    font-size: .86rem;
+    transition: color .2s;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+    color: var(--green);
+}
+
+.main-nav a.active {
+    font-weight: 700;
+}
+
+main {
+    min-height: 70vh;
+}
+
+
+/* =========================
+   TEXTOS Y BOTONES
+========================= */
+
+.eyebrow {
+    margin: 0 0 17px;
+    color: var(--green);
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+h1 span,
+h2 span {
+    color: var(--green);
+}
+
+.button {
+    display: inline-block;
+    padding: 13px 22px;
+    border-radius: 4px;
+    font-size: .88rem;
+    font-weight: 700;
+    transition: transform .2s, background .2s;
+}
+
+.button:hover {
+    transform: translateY(-3px);
+}
+
+.button-primary {
+    background: var(--green);
+    color: white;
+}
+
+.button-primary:hover {
+    background: var(--ink);
+}
+
+.text-link {
+    color: var(--green);
+    font-size: .9rem;
+    font-weight: 700;
+}
+
+
+/* =========================
+   PORTADA
+========================= */
+
+.hero {
+    position: relative;
+    min-height: 590px;
+    padding: 85px 10%;
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    gap: 7%;
+    overflow: hidden;
+}
+
+.hero h1 {
+    margin: 0;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.2rem, 6vw, 5.8rem);
+    line-height: 1.08;
+    letter-spacing: -2px;
+}
+
+.hero-text {
+    max-width: 520px;
+    margin: 25px 0 30px;
+    color: var(--muted);
+    font-size: 1.05rem;
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.hero-image-wrap {
+    position: relative;
+    justify-self: center;
+    width: min(100%, 370px);
+}
+
+.hero-image {
+    width: 100%;
+    height: 440px;
+    object-fit: cover;
+    border-radius: 48% 48% 8px 8px;
+    background: var(--mint);
+}
+
+.image-note {
+    position: absolute;
+    right: -30px;
+    bottom: 28px;
+    padding: 10px 15px;
+    background: white;
+    box-shadow: 0 8px 25px #183b3a14;
+    color: var(--green);
+    font-size: .8rem;
+    transform: rotate(-4deg);
+}
+
+.hero-decoration {
+    position: absolute;
+    right: 4%;
+    bottom: -80px;
+    color: #e8f4ef;
+    font-family: 'Playfair Display', serif;
+    font-size: 15rem;
+    font-weight: 700;
+    z-index: -1;
+}
+
+
+/* =========================
+   FRANJA DECORATIVA
+========================= */
+
+.intro-strip {
+    padding: 18px;
+    background: var(--mint);
+    text-align: center;
+}
+
+.intro-strip p {
+    margin: 0;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.intro-strip span {
+    padding: 0 18px;
+    color: var(--green);
+}
+
+
+/* =========================
+   SECCIONES GENERALES
+========================= */
+
+.section {
+    padding: 90px 10%;
+}
+
+.section h2,
+.goal-banner h2 {
+    margin: 0;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    line-height: 1.2;
+}
+
+
+/* =========================
+   PRESENTACIÓN
+========================= */
+
+.section-home-about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10%;
+    align-items: center;
+}
+
+.section-description p {
+    color: var(--muted);
+    margin-top: 0;
+}
+
+.section-description .text-link {
+    display: inline-block;
+    margin-top: 12px;
+}
+
+
+/* =========================
+   TARJETAS DESTACADAS
+========================= */
+
+.featured-section {
+    padding-top: 30px;
+}
+
+.section-heading {
+    margin-bottom: 35px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.feature-card {
+    position: relative;
+    min-height: 270px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-radius: 7px;
+    transition: transform .25s;
+}
+
+.feature-card:hover {
+    transform: translateY(-7px);
+}
+
+.feature-mint {
+    background: var(--mint);
+}
+
+.feature-lilac {
+    background: var(--lilac);
+}
+
+.feature-yellow {
+    background: var(--yellow);
+}
+
+.card-number {
+    font-size: .65rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.feature-symbol {
+    position: absolute;
+    top: 48px;
+    right: 28px;
+    font-size: 2rem;
+}
+
+.feature-card h3 {
+    margin: auto 0 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    line-height: 1.2;
+}
+
+.card-arrow {
+    position: absolute;
+    right: 25px;
+    bottom: 24px;
+    font-size: 1.3rem;
+}
+
+
+/* =========================
+   ENCABEZADOS DE PÁGINAS
+========================= */
+
+.page-hero {
+    padding: 100px 10% 65px;
+    background: var(--mint-light);
+}
+
+.page-hero h1,
+.contact-page h1 {
+    margin: 0;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 6vw, 5rem);
+    line-height: 1.08;
+}
+
+.page-lead {
+    max-width: 520px;
+    margin: 25px 0 0;
+    color: var(--muted);
+    font-size: 1.05rem;
+}
+
+
+/* =========================
+   SOBRE MÍ
+========================= */
+
+.about-layout {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 9%;
+    align-items: center;
+}
+
+.about-photo {
+    position: relative;
+    max-width: 350px;
+}
+
+.about-photo img {
+    width: 100%;
+    height: 440px;
+    object-fit: cover;
+    border-radius: 7px;
+    background: var(--mint);
+}
+
+.photo-caption {
+    position: absolute;
+    right: -18px;
+    bottom: 20px;
+    padding: 8px 15px;
+    background: white;
+    color: var(--green);
+    font-size: .8rem;
+}
+
+.about-copy h2 {
+    margin-bottom: 25px;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    line-height: 1.2;
+}
+
+.about-copy p:not(.eyebrow) {
+    color: var(--muted);
+}
+
+
+/* =========================
+   INTERESES
+========================= */
+
+.values-section {
+    background: var(--mint-light);
+}
+
+.values-section h2 {
+    margin-bottom: 35px;
+}
+
+.interest-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.interest-card {
+    padding: 25px 20px;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+}
+
+.interest-card > span {
+    color: var(--green);
+    font-size: 1.7rem;
+}
+
+.interest-card h3 {
+    margin: 12px 0 5px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+}
+
+.interest-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: .86rem;
+}
+
+
+/* =========================
+   METAS
+========================= */
+
+.goal-banner {
+    text-align: center;
+}
+
+.goal-banner h2 {
+    max-width: 850px;
+    margin: auto;
+}
+
+
+/* =========================
+   GALERÍA
+========================= */
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 230px;
+    gap: 18px;
+}
+
+.gallery-item {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    background: var(--mint);
+    border-radius: 5px;
+}
+
+.gallery-item.gallery-tall {
+    grid-row: span 2;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .4s;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.05);
+}
+
+.gallery-item figcaption {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    padding: 5px 10px;
+    background: rgba(255,255,255,.9);
+    color: var(--ink);
+    font-size: .72rem;
+}
+
+.helper-note {
+    margin-top: 25px;
+    color: var(--muted);
+    font-size: .8rem;
+}
+
+
+/* =========================
+   MIS TRABAJOS
+========================= */
+
+.work-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.work-card {
+    min-width: 0;
+}
+
+.work-placeholder {
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    border-radius: 5px;
+}
+
+.work-placeholder > span {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+}
+
+.work-placeholder small {
+    font-size: .65rem;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.work-art {
+    background: var(--mint);
+}
+
+.work-design {
+    background: var(--lilac);
+}
+
+.work-creative {
+    background: var(--yellow);
+}
+
+.work-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding-top: 17px;
+}
+
+.work-info h3 {
+    margin: 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+}
+
+.work-info .eyebrow {
+    margin-bottom: 5px;
+    font-size: .6rem;
+}
+
+.work-info > p {
+    max-width: 48%;
+    margin: 0;
+    color: var(--muted);
+    font-size: .8rem;
+}
+
+
+/* =========================
+   PROYECTOS
+========================= */
+
+.project-list {
+    padding-top: 55px;
+}
+
+.project-card {
+    display: grid;
+    grid-template-columns: 65px 1fr 130px;
+    gap: 25px;
+    align-items: center;
+    padding: 45px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.project-index {
+    align-self: start;
+    color: #9abeb3;
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+}
+
+.project-content h2 {
+    margin-bottom: 12px;
+    font-size: 2.5rem;
+}
+
+.project-content > p:not(.eyebrow) {
+    max-width: 750px;
+    color: var(--muted);
+}
+
+.tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.tag-row span {
+    padding: 5px 11px;
+    border: 1px solid var(--line);
+    border-radius: 30px;
+    color: var(--green);
+    font-size: .72rem;
+}
+
+.project-mark {
+    color: var(--green);
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    text-align: center;
+}
+
+.project-mark span {
+    color: var(--ink);
+}
+
+
+/* =========================
+   CONTACTO
+========================= */
+
+.contact-page {
+    padding: 100px 10%;
+    text-align: center;
+    background: var(--mint-light);
+}
+
+.contact-page h1 {
+    max-width: 850px;
+    margin: auto;
+}
+
+.contact-lead {
+    max-width: 570px;
+    margin: 25px auto 45px;
+    color: var(--muted);
+}
+
+.contact-box {
+    position: relative;
+    max-width: 620px;
+    margin: auto;
+    padding: 45px;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+}
+
+.contact-box h2 {
+    margin: 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+}
+
+.contact-box > p:not(.eyebrow):not(.helper-note) {
+    color: var(--muted);
+}
+
+.contact-box .button {
+    margin-top: 15px;
+}
+
+.contact-star {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    color: var(--green);
+    font-size: 2rem;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.site-footer {
+    padding: 25px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: .78rem;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+.site-footer span {
+    color: var(--green);
+    padding: 0 5px;
+}
+
+.site-footer a {
+    color: var(--green);
+    font-weight: 700;
+}
+
+
+/* =========================
+   TABLETS
+========================= */
+
+@media (max-width: 900px) {
+
+    .site-header {
+        padding: 18px 5%;
+        align-items: flex-start;
+    }
+
+    .main-nav {
+        gap: 12px 18px;
+    }
+
+    .hero {
+        padding: 65px 7%;
+    }
+
+    .section,
+    .page-hero,
+    .contact-page {
+        padding-left: 7%;
+        padding-right: 7%;
+    }
+
+    .interest-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* =========================
+   CELULARES
+========================= */
+
+@media (max-width: 650px) {
+
+    .site-header {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .main-nav {
+        justify-content: flex-start;
+        gap: 8px 15px;
+    }
+
+    .main-nav a {
+        font-size: .78rem;
+    }
+
+    .hero,
+    .section-home-about,
+    .about-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding-top: 55px;
+        gap: 45px;
+    }
+
+    .hero-image-wrap {
+        width: min(80%, 330px);
+    }
+
+    .hero-image {
+        height: 370px;
+    }
+
+    .hero-decoration {
+        font-size: 9rem;
+        bottom: -35px;
+    }
+
+    .section {
+        padding-top: 65px;
+        padding-bottom: 65px;
+    }
+
+    .feature-grid,
+    .work-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-card {
+        min-height: 220px;
+    }
+
+    .about-photo {
+        margin: auto;
+        width: 85%;
+    }
+
+    .about-photo img {
+        height: 380px;
+    }
+
+    .interest-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-auto-rows: 170px;
+    }
+
+    .gallery-item.gallery-tall {
+        grid-row: span 1;
+    }
+
+    .project-card {
+        grid-template-columns: 40px 1fr;
+        gap: 12px;
+    }
+
+    .project-mark {
+        display: none;
+    }
+
+    .work-info {
+        flex-direction: column;
+    }
+
+    .work-info > p {
+        max-width: 100%;
+    }
+
+    .site-footer {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .contact-box {
+        padding: 35px 22px;
+    }
+
+}
+
+/* IMÁGENES DE MIS TRABAJOS */
+
+.work-image {
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #e5f1ed;
+}
+
+.work-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.work-image img:hover {
+    transform: scale(1.05);
+}
+
+.work-card {
+    overflow: hidden;
+}
+
+@media (max-width: 768px) {
+    .work-image {
+        height: 240px;
+    }
+}
